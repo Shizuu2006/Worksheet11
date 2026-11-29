@@ -1,64 +1,67 @@
 # KosFinder
 
-Aplikasi Android (Flutter) untuk mencari dan mengelola informasi kos. Backend: Supabase (database, autentikasi, Row Level Security).
+KosFinder adalah aplikasi Android berbasis Flutter untuk membantu pencari menemukan kos dan membantu pemilik mengelola informasi kos. Data, autentikasi pemilik, dan pembatasan akses dikelola melalui Supabase dengan Row Level Security (RLS).
 
-> Worksheet 11b — Pemrograman Mobile. Dibuat dengan alur Vibe Coding Terstruktur di Antigravity.
-> Pembuat: `2415051054 - I Kadek Agus Mertha Kusuma`
-
-## Deskripsi
-Pencari kos (tanpa login) bisa melihat daftar kos, mencari berdasarkan area, menyaring harga dan fasilitas, serta membuka detail. Pemilik kos (login) dapat menambah, mengubah, dan menghapus kos **miliknya sendiri**; hak akses ditegakkan di backend lewat RLS.
+**Versi:** 0.1.0
+**Pembuat:** `2415051054 - I Kadek Agus Mertha Kusuma`
 
 ## Fitur Versi 1
-- Daftar dan detail kos
-- Pencarian area (tidak peka huruf besar-kecil)
-- Filter harga maksimal dan fasilitas
-- Register, login, logout pemilik
-- Tambah, ubah, hapus kos milik sendiri
-- Halaman About (NIM - Nama)
-- (Bonus) Jumlah kamar tersedia dan label "Penuh"
+
+- Pencari dapat melihat daftar dan detail kos tanpa login.
+- Daftar menampilkan tipe kos (putra, putri, campur), area, harga bulanan dan tahunan, serta ketersediaan kamar.
+- Pencarian area tidak membedakan huruf besar dan kecil.
+- Filter harga minimum/maksimum untuk periode bulanan atau tahunan, fasilitas, dan pengurutan terbaru/termurah/termahal.
+- Pemilik dapat mendaftar dengan email, password, nama, dan nomor HP; login dan logout; serta mengelola kos miliknya.
+- Pemilik dapat menambah dan mengubah kos, menghapus sementara, lalu memulihkan kos dalam 7 hari. RLS di backend membatasi akses berdasarkan pemilik.
+- Kos dengan nol kamar tersedia ditandai "Penuh".
+- Halaman About menampilkan identitas pembuat.
+
+## Persiapan Supabase
+
+1. Buat atau siapkan proyek Supabase.
+2. Jalankan `supabase/migrations/001_init.sql` di SQL Editor untuk membuat tabel dan policy RLS. Jika skema awal versi lama sudah pernah dipasang, periksa instruksi di `supabase/migrations/002_add_kos_fields_and_soft_delete.sql` sebelum menjalankan migration pembaruan.
+3. Opsional: jalankan `supabase/migrations/003_seed_dummy_kos.sql` pada proyek uji yang memiliki setidaknya satu akun. Seed berisi data contoh; jangan jalankan pada proyek produksi tanpa meninjau datanya.
+4. Ambil Project URL dan **anon/publishable key** dari Supabase Dashboard. Jangan gunakan `service_role`, dan jangan menaruh key atau password di source code, README, atau repository.
 
 ## Cara Menjalankan
-Prasyarat: Flutter SDK, HP Android (USB debugging) atau emulator, proyek Supabase dengan `supabase/migrations/001_init.sql` sudah dijalankan.
 
-```bash
+Prasyarat: Flutter SDK, Android SDK, perangkat Android dengan USB debugging atau emulator, serta proyek Supabase yang sudah dikonfigurasi.
+
+Di PowerShell, jalankan perintah berikut setelah mengganti nilai contoh dengan konfigurasi proyek Anda:
+
+```powershell
 flutter pub get
-flutter run \
-  --dart-define=SUPABASE_URL=https://xxxxxxxx.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=isi_anon_key_anda
+flutter run --dart-define=SUPABASE_URL=https://project-ref.supabase.co --dart-define=SUPABASE_ANON_KEY=PASTE_ANON_KEY_HERE
 ```
 
-Nilai di atas **contoh palsu**. Isi nilai asli sendiri di terminal Anda. Jangan menulis key di kode, chat, atau repository.
+Gunakan hanya anon/publishable key di aplikasi. Masukkan nilai konfigurasi secara lokal saat menjalankan atau membangun aplikasi; jangan commit nilai asli.
 
-### Build APK
-```bash
-flutter build apk --release \
-  --dart-define=SUPABASE_URL=... \
-  --dart-define=SUPABASE_ANON_KEY=...
+## Build APK
+
+```powershell
+flutter build apk --release --dart-define=SUPABASE_URL=https://project-ref.supabase.co --dart-define=SUPABASE_ANON_KEY=PASTE_ANON_KEY_HERE
 ```
-APK ada di `build/app/outputs/flutter-apk/`. APK **tidak** dimasukkan ke repository; unggah lewat GitHub Releases.
 
-### Menjalankan Test
-```bash
+APK hasil build berada di `build/app/outputs/flutter-apk/`. Direktori build diabaikan Git; **jangan masukkan APK ke repository**. Distribusikan APK melalui GitHub Releases jika diperlukan.
+
+## Pemeriksaan
+
+```powershell
 flutter analyze
 flutter test
 ```
 
-## Struktur Dokumen
-| Berkas | Isi |
-| --- | --- |
-| `docs/input/ide.md` | Ide dan bahan awal |
-| `docs/PRD.md` | Masalah, scope, user story, AC, NFR |
-| `AGENTS.md` | Aturan kerja agen dan Definition of Done |
-| `docs/ARCHITECTURE.md` | Komponen, database, konfigurasi, rilis, keputusan |
-| `docs/TASKS.md` | Daftar task dan status |
-| `docs/test-plan.md` | Skenario uji dari AC |
-| `supabase/migrations/` | Skema database dan policy RLS |
-
 ## Batasan Versi 1
-Tidak mencakup: pembayaran online, chat, ulasan dan rating, rekomendasi AI, verifikasi identitas pemilik, upload foto, peta. Hanya Android.
 
-## Catatan Supabase
-Proyek gratis dijeda otomatis setelah satu minggu tidak aktif (data tidak hilang). Buka dashboard atau jalankan aplikasi sekali sebelum demo.
+- Target aplikasi versi ini adalah Android; iOS dan web tidak termasuk target rilis.
+- Tidak mencakup pembayaran online, chat dalam aplikasi, ulasan/rating, rekomendasi AI, verifikasi identitas pemilik, upload foto, peta, atau notifikasi.
+- Ketersediaan backend memerlukan koneksi internet dan proyek Supabase yang aktif.
+- Penghapusan kos adalah soft delete; kos dapat dipulihkan pemilik dalam 7 hari sesuai aturan proyek.
 
-## Rilis
-Unduh APK terbaru di halaman **Releases** repository ini (tag `v0.1.0`).
+## Dokumen Proyek
+
+- `docs/PRD.md` — kebutuhan, user story, dan acceptance criteria.
+- `docs/ARCHITECTURE.md` — arsitektur, skema, dan konfigurasi.
+- `docs/TASKS.md` — daftar task dan status.
+- `docs/test-plan.md` — skenario pengujian.
+- `supabase/migrations/` — skema database, policy RLS, dan data contoh.

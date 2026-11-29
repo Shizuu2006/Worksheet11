@@ -23,28 +23,28 @@ Semua task juga tunduk pada `AGENTS.md`. Path `lib/` disingkat.
 ## Slice 3 — Login pemilik (wajib)
 | ID | Tujuan | Story / AC | File yang boleh diubah | Cara uji | Status |
 | --- | --- | --- | --- | --- | --- |
-| T10 | `AuthRepository` (register dengan nama & no. HP + konfirmasi email, login, logout, sesi) | US05-AC1, US05-AC2 | `lib/repositories/auth_repository.dart`, `test/auth_repository_test.dart` | Unit test dengan klien palsu | Todo |
-| T11 | `AuthProvider` + validasi email/password/nama/no. HP | US05-AC4 | `lib/providers/auth_provider.dart`, `test/auth_provider_test.dart` | Unit test validasi (password < 6, email salah, nama/no. HP kosong) | Todo |
-| T12 | Layar Login/Register + pesan konfirmasi email + tombol logout + akses menu pemilik | US05-AC1, US05-AC2, US05-AC3, US05-AC5 | `lib/screens/login_screen.dart`, `lib/screens/home_screen.dart`, `lib/main.dart` | Register, login, logout; tanpa login daftar tetap tampil | Todo |
+| T10 | `AuthRepository` (register dengan nama & no. HP + konfirmasi email, login, logout, sesi) | US05-AC1, US05-AC2 | `lib/repositories/auth_repository.dart`, `test/auth_repository_test.dart` | Unit test dengan klien palsu | Done |
+| T11 | `AuthProvider` + validasi email/password/nama/no. HP | US05-AC4 | `lib/providers/auth_provider.dart`, `test/auth_provider_test.dart` | Unit test validasi (password < 6, email salah, nama/no. HP kosong) | Done |
+| T12 | Layar Login/Register + pesan konfirmasi email + tombol logout + akses menu pemilik | US05-AC1, US05-AC2, US05-AC3, US05-AC5 | `lib/screens/login_screen.dart`, `lib/screens/home_screen.dart`, `lib/main.dart` | Register, login, logout; tanpa login daftar tetap tampil | Done |
 
 ## Slice 4 — Tambah, ubah, hapus sementara kos milik sendiri (wajib)
 | ID | Tujuan | Story / AC | File yang boleh diubah | Cara uji | Status |
 | --- | --- | --- | --- | --- | --- |
-| T13 | Repository: `create`, `update`, `softDelete`, `restore`, `fetchMine` + validasi data kos | US06-AC2, US07-AC3, US08-AC1, US08-AC4 | `lib/repositories/kos_repository.dart`, `test/kos_validation_test.dart` | Unit test validasi (nama kosong, harga ≤ 0) | Todo |
-| T14 | Layar "Kos Saya" (tab aktif & hapus sementara 7 hari) | US06-AC1, US08-AC4 | `lib/screens/my_kos_screen.dart`, `lib/providers/kos_provider.dart` | Login → hanya kos sendiri tampil | Todo |
-| T15 | Form tambah kos (nama, tipe, area, alamat, harga bulanan/tahunan, fasilitas, kontak) + pesan gagal tanpa menghapus isian | US06-AC1, US06-AC2, US06-AC4 | `lib/screens/kos_form_screen.dart` | Tambah kos valid; kosongkan nama → validasi; matikan internet → isian tetap | Todo |
-| T16 | Form ubah kos | US07-AC1 | `lib/screens/kos_form_screen.dart` | Ubah harga → tampil di daftar dan detail | Todo |
-| T17 | Hapus sementara (*soft delete*) dengan dialog konfirmasi + pulihkan (*restore*) dalam 7 hari | US08-AC1, US08-AC2, US08-AC4 | `lib/screens/my_kos_screen.dart` | Hapus → masuk hapus sementara; Batal → tetap; Pulihkan → tampil lagi | Todo |
+| T13 | Repository: `create`, `update`, `softDelete`, `restore`, `fetchMine` + validasi data kos | US06-AC2, US07-AC3, US08-AC1, US08-AC4 | `lib/repositories/kos_repository.dart`, `test/kos_validation_test.dart` | Unit test validasi (nama kosong, harga ≤ 0) | Done |
+| T14 | Layar "Kos Saya" (tab aktif & hapus sementara 7 hari) | US06-AC1, US08-AC4 | `lib/screens/my_kos_screen.dart`, `lib/providers/kos_provider.dart` | Login → hanya kos sendiri tampil | Done |
+| T15 | Form tambah kos (nama, tipe, area, alamat, harga bulanan/tahunan, fasilitas, kontak) + pesan gagal tanpa menghapus isian | US06-AC1, US06-AC2, US06-AC4 | `lib/screens/kos_form_screen.dart` | Tambah kos valid; kosongkan nama → validasi; matikan internet → isian tetap | Done |
+| T16 | Form ubah kos | US07-AC1 | `lib/screens/kos_form_screen.dart` | Ubah harga → tampil di daftar dan detail | Done |
+| T17 | Hapus sementara (*soft delete*) dengan dialog konfirmasi + pulihkan (*restore*) dalam 7 hari | US08-AC1, US08-AC2, US08-AC4 | `lib/screens/my_kos_screen.dart` | Hapus → masuk hapus sementara; Batal → tetap; Pulihkan → tampil lagi | Done |
 | T18 | **Uji RLS dengan dua akun** (manual) + catat hasil di test plan | US06-AC3, US07-AC2, US08-AC3, NFR1 | `docs/test-plan.md` | Login pemilik B: ubah/hapus kos A ditolak; data tidak berubah | Todo |
 
 ## Slice 5 — Ketersediaan kamar (bonus)
 | ID | Tujuan | Story / AC | File yang boleh diubah | Cara uji | Status |
 | --- | --- | --- | --- | --- | --- |
-| T19 | Field jumlah kamar tersedia di form + validasi ≥ 0 | US09-AC1, US09-AC3 | `lib/screens/kos_form_screen.dart`, `lib/models/kos.dart`, `test/kos_test.dart` | Ubah jumlah → detail pencari ikut berubah; negatif ditolak | Todo |
-| T20 | Label "Penuh" bila kamar = 0 di daftar dan detail | US09-AC2 | `lib/screens/home_screen.dart`, `lib/screens/detail_screen.dart` | Set 0 → label "Penuh" | Todo |
+| T19 | Field jumlah kamar tersedia di form + validasi ≥ 0 | US09-AC1, US09-AC3 | `lib/screens/kos_form_screen.dart`, `lib/models/kos.dart`, `test/kos_test.dart` | Ubah jumlah → detail pencari ikut berubah; negatif ditolak | Done |
+| T20 | Label "Penuh" bila kamar = 0 di daftar dan detail | US09-AC2 | `lib/screens/home_screen.dart`, `lib/screens/detail_screen.dart` | Set 0 → label "Penuh" | Done |
 
 ## Penutup
 | ID | Tujuan | Story / AC | File yang boleh diubah | Cara uji | Status |
 | --- | --- | --- | --- | --- | --- |
-| T21 | Uji terima: isi `docs/test-plan.md` dari uji nyata + audit kode | semua AC | `docs/test-plan.md` | Semua skenario penting lulus | Todo |
+| T21 | Uji terima: isi `docs/test-plan.md` dari uji nyata + audit kode | semua AC | `docs/test-plan.md` | Semua skenario penting lulus | Doing |
 | T22 | Rilis v0.1.0: analyze, test, build APK, lengkapi README, tag | NFR2 | `README.md`, tag git | Unduh APK dari GitHub Release, pasang, jalankan alur utama | Todo |
